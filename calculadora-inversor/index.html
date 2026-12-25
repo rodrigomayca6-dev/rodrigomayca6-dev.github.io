@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quantas placas o seu inversor aguenta?</title>
+<meta name="description" content="Calculadora grátis: quantas placas cabem no inversor e quantas podem ir em série.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://rodrigomayca6-dev.github.io/calculadora-inversor/"><meta property="og:title" content="Quantas placas o seu inversor aguenta?"><meta property="og:description" content="Calculadora grátis: quantas placas cabem e quantas podem ir em série."><meta property="og:image" content="https://rodrigomayca6-dev.github.io/calculadora-inversor/previa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.16/index.min.css">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#08090a;color:#f7f8f8;font:16px/1.5 "Inter Variable",Inter,system-ui,sans-serif;font-feature-settings:"cv01","ss03"}
+main{max-width:640px;margin:auto;padding:32px 16px 48px}
+h1{font-size:32px;line-height:1.1;font-weight:590;letter-spacing:-.704px;margin:0 0 8px;text-wrap:balance}
+h2{font-size:20px;line-height:1.25;font-weight:590;letter-spacing:-.24px;margin:0 0 8px;text-wrap:balance}
+p{margin:0;color:#d0d6e0;text-wrap:pretty}.m{color:#8a8f98;font-size:15px}
+section{background:#0f1011;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px;margin-top:16px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:flex;flex-direction:column;justify-content:space-between;font-size:15px;color:#d0d6e0;gap:8px}
+input{width:100%;min-height:48px;background:#191a1b;border:1px solid rgba(255,255,255,.08);border-radius:8px;color:#f7f8f8;font:510 18px "Inter Variable",Inter,sans-serif;padding:0 12px}
+input:focus-visible,a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #828fff;outline-offset:2px}
+input[aria-invalid=true]{border-color:#e5484d}
+.n{font-size:48px;line-height:1.1;font-weight:590;letter-spacing:-1.056px;margin:0 0 8px}
+ul{list-style:none;margin:16px 0 0;padding:0}li{border-top:1px solid rgba(255,255,255,.05);padding:12px 0;display:flex;justify-content:space-between;gap:16px;color:#8a8f98;font-size:15px}li b{color:#f7f8f8;font-weight:590;text-align:right}
+.av{color:#f2994a;font-size:15px;margin-top:8px}.av:empty{display:none}
+summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:590;color:#f7f8f8}summary::after{content:"abrir";margin-left:auto;color:#828fff;font-weight:510;font-size:15px}details[open] summary::after{content:"fechar"}
+h3{font-size:15px;font-weight:590;color:#8a8f98;margin:16px 0 8px}
+.b{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:48px;border-radius:8px;font:590 16px "Inter Variable",Inter,sans-serif;color:#f7f8f8;text-decoration:none;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.05);margin-top:16px;padding:8px 16px;cursor:pointer}
+.b.p{background:#5e6ad2;border-color:#7170ff}
+</style></head><body><main>
+<h1>Quantas placas o seu inversor aguenta?</h1><p>Troque os números pelos do datasheet do seu inversor e da sua placa. A conta muda na hora.</p>
+<section><div class="g">
+<label>Potência máxima de placas do inversor (W)<input id="pmax" inputmode="decimal" value="7500"></label>
+<label>Potência de cada placa (W)<input id="w" inputmode="decimal" value="550"></label></div>
+<p class="m" style="margin-top:12px">No datasheet do inversor aparece como "potência FV máxima" ou "Max. PV power". É maior que a potência nominal.</p></section>
+<section aria-live="polite"><p class="m">Total de placas</p><p class="n" id="tot"></p><p id="fr"></p><p class="av" id="av"></p>
+<ul><li>Máximo em série<b id="mx"></b></li><li>Mínimo em série<b id="mn"></b></li><li>Fileiras em paralelo por entrada<b id="pa"></b></li><li>Potência total<b id="kw"></b></li></ul>
+<a class="b" id="zap" target="_blank" rel="noopener">Mandar resultado no WhatsApp</a></section>
+<section><details open><summary>Dados do datasheet</summary>
+<p class="m" id="ex">Estes são valores de exemplo de um inversor de 5 kW. Use os do seu equipamento.</p>
+<h3>Inversor</h3><div class="g">
+<label>Tensão CC máxima (V)<input id="vmax" inputmode="decimal" value="600"></label>
+<label>Entradas MPPT<input id="nm" inputmode="numeric" value="2"></label>
+<label>Tensão mínima do MPPT (V)<input id="mi" inputmode="decimal" value="200"></label>
+<label>Tensão máxima do MPPT (V)<input id="ma" inputmode="decimal" value="550"></label>
+<label>Corrente máxima por MPPT (A)<input id="im" inputmode="decimal" value="16"></label>
+<label>Corrente de curto máxima por MPPT (A)<input id="ism" inputmode="decimal" value="20"></label></div>
+<h3>Placa</h3><div class="g">
+<label>Voc (V)<input id="voc" inputmode="decimal" value="49,9"></label>
+<label>Vmp (V)<input id="vmp" inputmode="decimal" value="42"></label>
+<label>Isc (A)<input id="isc" inputmode="decimal" value="14"></label>
+<label>Imp (A)<input id="imp" inputmode="decimal" value="13,1"></label>
+<label>Coeficiente do Voc (% por °C)<input id="cv" value="-0,28"></label>
+<label>Coeficiente do Pmax (% por °C)<input id="cp" value="-0,35"></label></div>
+<h3>Temperatura da célula</h3><div class="g">
+<label>Menor, no frio (°C)<input id="tf" value="0"></label>
+<label>Maior, no calor (°C)<input id="tq" inputmode="decimal" value="70"></label></div>
+<p class="m" style="margin-top:16px">No frio a tensão da placa sobe. Por isso o máximo em série usa a menor temperatura da sua região.</p></details></section>
+<section><h2>Você instala energia solar?</h2><p>No Obra Assinada, o orçamento sai em PDF, o cliente assina na tela e as fotos da obra ficam guardadas no celular.</p><a class="b p" href="https://rodrigomayca6-dev.github.io/obra-assinada/">Testar 7 dias grátis, sem cartão</a></section>
+<section><h2>Quer placa na sua casa ou empresa?</h2><p>Atendo Santa Catarina e Rio Grande do Sul. Me mande a foto da conta de luz e eu faço a simulação grátis.</p><a class="b" target="_blank" rel="noopener" href="https://wa.me/5548991473392?text=Oi%2C%20Rodrigo!%20Vim%20da%20calculadora%20do%20inversor%20e%20quero%20uma%20simula%C3%A7%C3%A3o.">Pedir simulação no WhatsApp</a></section>
+<p class="m" style="margin-top:24px">A calculadora ajuda a conferir, mas não substitui o projeto. Confirme os limites no datasheet e com o responsável técnico, conforme a NBR 16690. Não vale para microinversor. Nada do que você digita é guardado.</p>
+</main><script>
+const $=i=>document.getElementById(i),ids=['pmax','w','vmax','nm','mi','ma','im','ism','voc','vmp','isc','imp','cv','cp','tf','tq'],ini={};
+const num=i=>{const t=$(i).value.trim().replace(/\s/g,'');const v=Number(t.includes(',')?t.replace(/\./g,'').replace(',','.'):['pmax','w','vmax','mi','ma'].includes(i)&&/^[1-9]\d{0,2}(\.\d{3})+$/.test(t)?t.replace(/\./g,''):t);return t===''?NaN:v};
+// eps evita perder uma placa por arredondamento
+const piso=x=>Math.floor(x+1e-9),teto=x=>Math.ceil(x-1e-9);
+function conta(d){
+ const quente=d.tq-25,frio=d.tf-25;
+ const vocF=d.voc*(1+d.cv/100*frio),vmpF=d.vmp*(1+d.cp/100*frio),vmpQ=d.vmp*(1+d.cp/100*quente);
+ const max=Math.min(piso(d.vmax/vocF),piso(d.ma/vmpF)),min=Math.max(1,teto(d.mi/vmpQ));
+ const par=Math.min(piso(d.im/d.imp),piso(d.ism/d.isc)),lim=piso(d.pmax/d.w);
+ let r=null;
+ if(max>=min&&par>=1&&lim>=min){
+  const op=[];for(let s=1;s<=par;s++)for(let l=min;l<=max;l++)op.push({s,l,q:s*l});
+  for(let N=Math.min(lim,d.nm*par*max);N>=min&&!r;N--)for(let k=d.nm;k>=1&&!r;k--){
+   const o=[...op].sort((a,b)=>Math.abs(a.q-N/k)-Math.abs(b.q-N/k)||a.s-b.s),mx=par*max;
+   const go=(k,f)=>{if(!k)return f===0?[]:null;if(f<k*min||f>k*mx)return null;for(const x of o){if(x.q>f)continue;const z=go(k-1,f-x.q);if(z)return[x,...z]}return null};
+   const z=go(k,N);if(z)r={N,z}}
+ }
+ return{max,min,par,lim,r}}
+function roda(){
+ const d={};let ruim=false;
+ for(const i of ids){const v=num(i),neg=i==='cv'||i==='cp',liv=i==='tf';const ok=Number.isFinite(v)&&(neg?v<0&&v>-2:liv?v>-40&&v<=25:i==='tq'?v>=25&&v<=100:i==='nm'?Number.isInteger(v)&&v>0&&v<=12:v>0);$(i).setAttribute('aria-invalid',!ok);if(!ok)ruim=true;d[i]=v}
+ const p=(i,t)=>$(i).textContent=t;p('ex',ids.some(i=>$(i).value!==ini[i])?'Confira cada número com o datasheet do seu equipamento.':'Estes são valores de exemplo de um inversor de 5 kW. Use os do seu equipamento.');
+ if(ruim){p('tot','...');p('fr','Confira o campo marcado em vermelho.');p('av','');for(const i of['mx','mn','pa','kw'])p(i,'...');$('zap').hidden=true;$('zap').style.display='none';return}
+ const c=conta(d),pl=n=>n+(n===1?' placa':' placas');
+ p('mx',c.max>0?pl(c.max):'nenhuma');p('mn',pl(c.min));p('pa',String(c.par));
+ $('zap').style.display=c.r?'':'none';
+ if(!c.r){p('tot','Não fecha');p('kw','0 kW');p('fr','');p('av',c.par<1?'A corrente da placa passa do limite da entrada do inversor.':c.max<c.min?'A tensão da placa não encaixa na faixa do MPPT deste inversor.':'A potência máxima do inversor não chega ao mínimo de placas em série.');return}
+ const{N,z}=c.r;p('tot',pl(N));const kw=(N*d.w/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})+' kWp';p('kw',kw);
+ const cnt={};for(const x of z){const t=x.s===1?`${x.l} em série`:`${x.s} fileiras de ${x.l}`;cnt[t]=(cnt[t]||0)+1}
+ const t='Uma ligação possível: '+Object.entries(cnt).map(([t,n])=>`${n} ${n>1?'entradas':'entrada'} com ${t}`).join(' e ')+'.';p('fr',t);
+ p('av',N<c.lim?`Pela potência caberiam ${c.lim}, mas a tensão, a corrente ou as entradas limitam em ${N}.`:'');
+ $('zap').href='https://wa.me/?text='+encodeURIComponent(`Conta do inversor: até ${pl(N)} de ${d.w} W (${kw}).\nEm série: mínimo ${c.min}, máximo ${c.max}.\n${t}\n\nConfirme no datasheet e com o responsável técnico.\nCalculadora: https://rodrigomayca6-dev.github.io/calculadora-inversor/`)}
+for(const i of ids){ini[i]=$(i).value;$(i).addEventListener('input',roda)}roda();
+</script></body></html>
